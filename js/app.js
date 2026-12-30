@@ -205,14 +205,45 @@ $("#archivo").addEventListener("change", async e => {
   e.target.value = "";
   if (!f) return;
   try {
-    const nuevos = await leerArchivo(f);
-    if (confirm(`El respaldo tiene ${nuevos.registros.length} registro(s). Esto REEMPLAZA los ${datos.registros.length} que hay en este dispositivo. ¿Continuar?`)) {
-      datos = nuevos;
-      guardarYPintar();
-      avisar("Respaldo cargado");
-    }
+    reemplazarCon(await leerArchivo(f));
   } catch (err) {
     alert("No se pudo leer el archivo: " + err.message);
+  }
+});
+
+function reemplazarCon(nuevos) {
+  if (confirm(`El respaldo tiene ${nuevos.registros.length} mantenimiento(s) registrados. Esto REEMPLAZA todo lo que hay en este dispositivo (${datos.registros.length} registro(s)). ¿Continuar?`)) {
+    datos = nuevos;
+    guardarYPintar();
+    avisar("Respaldo cargado");
+    return true;
+  }
+  return false;
+}
+
+// Respaldo como texto: para pasarlo por correo o WhatsApp copiando y pegando.
+$("#btn-copiar").addEventListener("click", async () => {
+  const txt = JSON.stringify(datos);
+  const caja = $("#texto-respaldo");
+  caja.value = txt;
+  try {
+    await navigator.clipboard.writeText(txt);
+    avisar("Respaldo copiado. Péguelo en un correo o chat.");
+  } catch (e) {
+    caja.focus();
+    caja.select();
+    alert("No se pudo copiar solo. El texto quedó seleccionado en el cuadro: cópielo manualmente.");
+  }
+});
+$("#btn-pegar").addEventListener("click", () => {
+  const txt = $("#texto-respaldo").value.trim().replace(/[\u201C\u201D]/g, '"').replace(/[\r\n]+/g, "");
+  if (!txt) { alert("Primero pegue en el cuadro el texto del respaldo."); return; }
+  try {
+    const d = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+    if (!d || !Array.isArray(d.registros)) throw new Error("ese texto no es un respaldo de esta app.");
+    if (reemplazarCon(normalizar(d))) $("#texto-respaldo").value = "";
+  } catch (err) {
+    alert("No se pudo leer el texto: " + (err.message.startsWith("ese") ? err.message : "copie el texto completo, desde la primera { hasta la última }."));
   }
 });
 

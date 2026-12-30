@@ -93,7 +93,12 @@
         <h3>Copia de respaldo</h3>
         <p class="ayuda">Los datos se guardan solo en este dispositivo. Descargue un respaldo de vez en cuando, y úselo para pasar los datos entre el PC y el iPhone.</p>
         <button id="btn-exportar" class="btn">Descargar respaldo</button>
-        <label class="btn sec">Cargar respaldo<input id="archivo" type="file" accept=".json,application/json" hidden></label>
+        <label class="btn sec">Cargar respaldo<input id="archivo" type="file" accept=".json,application/json,text/plain,.txt" hidden></label>
+        <h3>Pasar los datos copiando y pegando</h3>
+        <p class="ayuda">Si el celular no le deja guardar el archivo: en el dispositivo que tiene los datos toque "Copiar respaldo" y péguelo en un correo o chat para usted mismo. En el otro dispositivo copie ese texto completo, péguelo en el cuadro y toque "Cargar texto pegado".</p>
+        <button id="btn-copiar" class="btn">Copiar respaldo</button>
+        <textarea id="texto-respaldo" rows="4" placeholder="Pegue aquí el texto del respaldo"></textarea>
+        <button id="btn-pegar" class="btn sec">Cargar texto pegado</button>
       </div>
       <div class="tarjeta">
         <h3>Fuentes del plan</h3>
