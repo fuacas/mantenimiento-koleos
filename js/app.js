@@ -49,12 +49,15 @@ function pintarInicio() {
       ? `Próximo a los ${fmtKm(e.proxKm)} (${falta})`
       : "No hay registro de que se haya hecho. Si ya se hizo, regístrelo para calcular el próximo.";
     const etiqueta = { vencido: "Vencido", proximo: "Próximo", ok: "Al día" }[e.estado];
-    return `<div class="item ${e.estado}">
+    return `<div class="item con-ico ${e.estado}">
+      <span class="item-ico" aria-hidden="true">${ICONOS[p.id] || "🔧"}</span>
+      <div class="item-cuerpo">
       <div class="fila entre"><strong>${esc(p.accion)}: ${esc(p.nombre)}</strong><span class="chip ${e.estado}">${etiqueta}</span></div>
       <div class="meta">Cada ${fmtKm(p.km)}${p.meses ? " o " + p.meses + " meses" : ""} · ${cuando}</div>
       <div class="meta">${ult}</div>
       <div class="fila envolver">${botonCalendario(`Koleos: ${p.accion.toLowerCase()} ${p.nombre}`, fechaRecordatorioItem(e),
         `${p.accion}: ${p.nombre}. Toca a los ${fmtKm(e.proxKm)} (fecha estimada).`)}</div>
+      </div>
     </div>`;
   }).join("");
 }

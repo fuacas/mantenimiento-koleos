@@ -1,5 +1,5 @@
 // Permite que la app abra sin internet. Cambie VERSION al publicar cambios.
-const VERSION = "koleos-v6";
+const VERSION = "koleos-v7";
 const ARCHIVOS = [
   "./", "index.html", "estilos.css", "manifest.webmanifest",
   "js/plan.js", "js/datos.js", "js/calendario.js", "js/documentos.js", "js/bateria.js", "js/app.js",

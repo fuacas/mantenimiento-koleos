@@ -102,6 +102,9 @@ h3 { font-size: var(--t-base); margin: 16px 0 8px; }
   border-radius: 0; margin: 0; padding: 16px 0 16px 16px; border-bottom: 1px solid rgba(58, 56, 80, .14); }
 .lista .item:last-child, .tarjeta .item:last-child { border-bottom: 0; }
 details.como { margin: -8px 0 0; }
+.item.con-ico { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.item-ico { width: 40px; height: 40px; border-radius: 16px; display: grid; place-items: center; font-size: var(--t-titulo); line-height: 1;
+  background: var(--neu-fondo); box-shadow: var(--neu-sombra); }
 
 /* ---- Tarjetas y filas en las demás pantallas ---- */
 .tarjeta, .item { padding: 16px; margin-bottom: 16px; }

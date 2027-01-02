@@ -15,7 +15,7 @@ const FUENTES = {
     url: "https://www.c3carecarcenter.com/blog/mantenimiento-renault-koleos-2-5-gasolina/"
   },
   autoabc: {
-    nombre: "Ficha técnica Koleos 2.5 (2TR, caja manual 6 vel.): aceite 5W-30, 5,1 litros; cadena de distribución",
+    nombre: "Ficha técnica Koleos 2.5 (2TR, caja manual 6 vel.): capacidad de aceite 5,1 litros; cadena de distribución",
     url: "https://www.auto-abc.eu/Renault-Koleos/v8714-2008"
   },
   autodoc: {
@@ -30,6 +30,10 @@ const FUENTES = {
     nombre: "Guía Koleos 2.5 2008-2011 (MotorSift NZ): líquido de frenos y correa a los 40.000 km; bujías y refrigerante a los 100.000 km",
     url: "https://www.motorsift.co.nz/vehicle/renault-koleos-2008-2011-6888"
   },
+  propietario: {
+    nombre: "Viscosidad 10W-40 indicada por el propietario (la ficha técnica consultada dice 5W-30; confírmela con su taller o el manual)",
+    url: ""
+  },
   practica: {
     nombre: "Práctica general de mantenimiento (no es un dato oficial de Renault para este modelo)",
     url: ""
@@ -38,8 +42,8 @@ const FUENTES = {
 
 const PLAN = [
   // ---- Cada 10.000 km (mantenimiento básico) ----
-  { id: "aceite", nombre: "Aceite de motor 5W-30 (5,1 L) y filtro de aceite", accion: "Cambiar",
-    km: 10000, meses: 12, grupo: "basico", confianza: "alta", fuentes: ["renaultCo", "autoabc"] },
+  { id: "aceite", nombre: "Aceite de motor 10W-40 (5,1 L) y filtro de aceite", accion: "Cambiar",
+    km: 10000, meses: 12, grupo: "basico", confianza: "alta", fuentes: ["renaultCo", "autoabc", "propietario"] },
   { id: "insp-frenos", nombre: "Pastillas, discos y bandas de freno", accion: "Revisar",
     km: 10000, meses: 12, grupo: "basico", confianza: "alta", fuentes: ["renaultCo"] },
   { id: "insp-niveles", nombre: "Niveles: refrigerante, líquido de frenos/embrague, dirección, limpiabrisas", accion: "Revisar",
@@ -81,6 +85,15 @@ const PLAN = [
   { id: "cadena", nombre: "Cadena de distribución (ruidos al encender; no tiene cambio programado)", accion: "Revisar",
     km: 100000, meses: 0, grupo: "hito", confianza: "media", fuentes: ["autoabc"] }
 ];
+
+// Ícono de cada ítem del plan (se muestra en "Pendientes y próximos").
+const ICONOS = {
+  "aceite": "🛢️", "insp-frenos": "🛑", "insp-niveles": "🧪", "filtro-aire-insp": "🌬️",
+  "llantas": "🛞", "insp-general": "🔍", "filtro-cabina": "❄️", "filtro-aire": "🌬️",
+  "liquido-frenos": "💧", "correa-insp": "➰", "caja-insp": "⚙️", "4x4-insp": "🚙",
+  "amortiguadores": "🔩", "4x4-aceite": "🚙", "bujias": "⚡", "refrigerante": "🌡️",
+  "correa": "➰", "caja-aceite": "⚙️", "cadena": "⛓️"
+};
 
 const GRUPOS = {
   basico: "Cada 10.000 km (mantenimiento básico)",
