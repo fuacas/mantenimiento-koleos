@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mantenimiento Koleos</title>
-  <meta name="theme-color" content="#0b2a6f">
+  <meta name="theme-color" content="#f1eefc">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Koleos">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icono-192.png">
@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <div class="aurora" aria-hidden="true">
+    <div class="capa" data-vel="0.04"><i class="b1"></i></div>
+    <div class="capa" data-vel="0.09"><i class="b2"></i></div>
+    <div class="capa" data-vel="0.15"><i class="b3"></i></div>
+  </div>
   <header class="barra">
     <div class="marca">
       <img src="icons/icono-180.png" alt="">
@@ -27,22 +32,24 @@
 
   <main>
     <!-- INICIO -->
-    <section id="v-inicio" class="vista activa">
-      <div class="tarjeta km-actual">
-        <label for="km-actual">Kilometraje actual</label>
-        <div class="fila">
-          <input id="km-actual" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej. 135000">
-          <button id="btn-guardar-km" class="btn">Actualizar</button>
+    <section id="v-inicio" class="vista activa bento">
+      <div class="panel hero">
+        <label for="km-actual" class="rotulo">Kilometraje actual</label>
+        <div class="km">
+          <input id="km-actual" type="text" inputmode="numeric" maxlength="9" placeholder="135.000" aria-label="Kilometraje actual">
+          <span class="unidad">km</span>
         </div>
-        <p class="ayuda">Si registra un mantenimiento con un kilometraje mayor, este valor se usa automáticamente.</p>
+        <button id="btn-guardar-km" class="btn primario">Actualizar kilometraje</button>
+        <div id="resumen"></div>
       </div>
-      <h2><span class="ico">📄</span>SOAT, técnico-mecánica, impuesto y batería</h2>
-      <div id="resumen-documentos"></div>
-      <h2><span class="ico">🔧</span>Mantenimientos</h2>
-      <div id="resumen"></div>
+      <h2><span class="ico">📄</span>Documentos y batería</h2>
+      <div id="resumen-documentos" class="en-rejilla"></div>
       <h2><span class="ico">⏱️</span>Pendientes y próximos</h2>
-      <p class="ayuda">Las fechas de los recordatorios por kilometraje se estiman con lo que usted rueda (hacen falta al menos 2 mantenimientos registrados con más de un mes de diferencia). Se calcula con lo que usted ha registrado en el historial. Si un ítem nunca se ha registrado, se cuenta desde 0 km: registre los mantenimientos pasados (o el último de cada cosa) para que el cálculo sea correcto.</p>
-      <div id="lista-pendientes"></div>
+      <details class="como">
+        <summary>¿Cómo se calcula?</summary>
+        <p class="ayuda">Se calcula con lo que usted registra en el historial. Si un ítem nunca se ha registrado, se cuenta desde 0 km: registre el último de cada cosa para que el cálculo sea correcto. Si registra un mantenimiento con un kilometraje mayor, ese valor se usa como kilometraje actual. Las fechas de los recordatorios por kilometraje se estiman con lo que usted rueda (hacen falta al menos 2 mantenimientos registrados con más de un mes de diferencia).</p>
+      </details>
+      <div id="lista-pendientes" class="panel lista"></div>
     </section>
 
     <!-- HISTORIAL -->

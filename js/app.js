@@ -28,7 +28,7 @@ function guardarYPintar() {
 // ---- Inicio ----
 function pintarInicio() {
   const km = kmVigente(datos);
-  $("#km-actual").value = km || "";
+  $("#km-actual").value = km ? km.toLocaleString("es-CO") : "";
   const est = calcularEstado(datos);
   const venc = est.filter(e => e.estado === "vencido");
   const prox = est.filter(e => e.estado === "proximo");
@@ -60,7 +60,7 @@ function pintarInicio() {
 }
 
 $("#btn-guardar-km").addEventListener("click", () => {
-  const v = numero($("#km-actual").value);
+  const v = numero($("#km-actual").value.replace(/\D/g, ""));
   datos.ajustes.kmActual = v;
   guardarYPintar();
   avisar("Kilometraje actualizado");
@@ -273,3 +273,19 @@ pintarTodo();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(console.error);
 }
+
+// Fondo aurora: cada capa se mueve a distinta velocidad al desplazarse (parallax).
+(function parallax() {
+  const capas = [...document.querySelectorAll(".aurora .capa")];
+  if (!capas.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let pendiente = false;
+  addEventListener("scroll", () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      capas.forEach(c => { c.style.transform = `translate3d(0, ${(-y * Number(c.dataset.vel)).toFixed(1)}px, 0)`; });
+      pendiente = false;
+    });
+  }, { passive: true });
+})();

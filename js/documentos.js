@@ -2,14 +2,14 @@
 // técnico-mecánica (RTM) e impuesto vehicular.
 const DOCUMENTOS = [
   {
-    id: "soat", nombre: "SOAT",
+    id: "soat", nombre: "SOAT", corto: "SOAT",
     etiquetaFecha: "Fecha en que vence el SOAT actual",
     accion: "Ya renové el SOAT", evento: "Renovar el SOAT del Koleos",
     info: "Seguro obligatorio. Dura 1 año desde la fecha de inicio que aparece en la póliza. " +
       "Renuévelo antes de que venza: circular sin SOAT vigente tiene multa e inmovilización del vehículo."
   },
   {
-    id: "rtm", nombre: "Revisión técnico-mecánica",
+    id: "rtm", nombre: "Revisión técnico-mecánica", corto: "Técnico-mecánica",
     etiquetaFecha: "Fecha en que vence el certificado actual",
     accion: "Ya hice la revisión", evento: "Revisión técnico-mecánica del Koleos",
     info: "Los carros particulares la hacen por primera vez a los 5 años de matriculados y desde ahí cada año " +
@@ -17,7 +17,7 @@ const DOCUMENTOS = [
       "La fecha exacta está en el certificado o en el RUNT (runt.gov.co, consulta por placa)."
   },
   {
-    id: "impuesto", nombre: "Impuesto vehicular",
+    id: "impuesto", nombre: "Impuesto vehicular", corto: "Impuesto",
     etiquetaFecha: "Fecha límite de pago de este año",
     accion: "Ya pagué el impuesto", evento: "Pagar el impuesto vehicular del Koleos",
     info: "Se paga una vez al año. Cada departamento fija sus fechas límite y descuentos por pronto pago, " +
@@ -81,15 +81,30 @@ function pintarDocumentos() {
   }).join("");
 }
 
-// Resumen para la pantalla de Inicio.
+// Resumen para la pantalla de Inicio: una baldosa por documento.
+const ETIQUETA_ESTADO = { vencido: "Vencido", proximo: "Próximo", ok: "Al día", sinfecha: "Sin fecha" };
+
+function numeroDias(dias) {
+  if (dias === null) return "Sin fecha";
+  if (dias < 0) return "Venció";
+  if (dias === 0) return "Hoy";
+  return `${dias} ${dias === 1 ? "día" : "días"}`;
+}
+
+function baldosa(clase, nombre, estado, dias, pie) {
+  return `<div class="tile ${clase} ${estado} doc-ir" data-ir-documentos="1" role="button" tabindex="0">
+    <span class="chip ${estado === "sinfecha" ? "conf-baja" : estado}">${ETIQUETA_ESTADO[estado]}</span>
+    <div class="tile-nombre">${esc(nombre)}</div>
+    <div class="tile-num">${numeroDias(dias)}</div>
+    <div class="meta">${pie}</div>
+  </div>`;
+}
+
 function pintarResumenDocumentos() {
-  const filas = DOCUMENTOS.map(def => ({ def, doc: datos.documentos[def.id], e: estadoDocumento(datos.documentos[def.id]) }));
-  $("#resumen-documentos").innerHTML = filas.map(({ def, doc, e }) =>
-    `<div class="item ${e.estado === "sinfecha" ? "" : e.estado} doc-ir" data-ir-documentos="1">
-      <div class="fila entre"><strong>${esc(def.nombre)}</strong><span class="chip ${e.estado === "sinfecha" ? "conf-baja" : e.estado}">${
-        { vencido: "Vencido", proximo: "Próximo", ok: "Al día", sinfecha: "Sin fecha" }[e.estado]}</span></div>
-      <div class="meta">${doc.vence ? fmtFecha(doc.vence) + " · " : ""}${textoDias(e.dias)}${e.estado === "sinfecha" ? " — toque para agregarla" : ""}</div>
-    </div>`).join("") + resumenBateria();
+  $("#resumen-documentos").innerHTML = DOCUMENTOS.map(def => {
+    const doc = datos.documentos[def.id], e = estadoDocumento(doc);
+    return baldosa("t-" + def.id, def.corto, e.estado, e.dias, doc.vence ? "Vence " + fmtFecha(doc.vence) : "Toque para agregarla");
+  }).join("") + resumenBateria();
 }
 
 function iniciarDocumentos() {

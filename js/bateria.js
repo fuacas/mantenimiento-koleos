@@ -100,15 +100,13 @@ function pintarBateria() {
 }
 
 function resumenBateria() {
-  const b = datos.bateria, e = estadoBateria(b);
-  const etiqueta = { vencido: "Atención", proximo: "Próximo", ok: "Al día", sinfecha: "Sin fecha" }[e.estado];
-  const meta = e.proxRevision ? `Revisión: ${fmtFecha(e.proxRevision)} · ${textoDias(diasHasta(e.proxRevision))}` : "Sin fecha registrada — toque para agregarla";
+  const e = estadoBateria(datos.bateria);
+  const dias = e.proxRevision ? diasHasta(e.proxRevision) : null;
   const dCambio = e.cambioSugerido ? diasHasta(e.cambioSugerido) : null;
-  const extra = dCambio !== null && dCambio <= 60 ? ` · Cambio sugerido: ${fmtFecha(e.cambioSugerido)}${dCambio < 0 ? " (ya cumplió 3 años)" : ""}` : "";
-  const ultimo = e.ultimoResultado && e.ultimoResultado.resultado === BAT_RESULTADOS[2] ? " · Última revisión: mala" : "";
-  return `<div class="item ${e.estado === "sinfecha" ? "" : e.estado} doc-ir" data-ir-documentos="1">
-    <div class="fila entre"><strong>Batería</strong><span class="chip ${e.estado === "sinfecha" ? "conf-baja" : e.estado}">${etiqueta}</span></div>
-    <div class="meta">${meta}${extra}${ultimo}</div></div>`;
+  let pie = e.proxRevision ? "Revisión " + fmtFecha(e.proxRevision) : "Toque para agregarla";
+  if (dCambio !== null && dCambio <= 60) pie = dCambio < 0 ? "Ya cumplió 3 años" : "Cambio " + fmtFecha(e.cambioSugerido);
+  if (e.ultimoResultado && e.ultimoResultado.resultado === BAT_RESULTADOS[2]) pie = "Última revisión: mala";
+  return baldosa("t-bateria", "Batería", e.estado, dias, pie).replace(">Vencido<", ">Atención<").replace(">Venció<", ">Revisar ya<");
 }
 
 function iniciarBateria() {
