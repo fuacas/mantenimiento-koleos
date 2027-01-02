@@ -42,7 +42,7 @@ function pintarInicio() {
   est.sort((a, b) => orden[a.estado] - orden[b.estado] || a.faltanKm - b.faltanKm);
   $("#lista-pendientes").innerHTML = est.map(e => {
     const p = e.item;
-    const ult = e.ultimo ? `Último: ${fmtKm(e.ultimo.km)} (${fmtFecha(e.ultimo.fecha)})` : "Nunca registrado";
+    const ult = e.ultimo ? `Último: <b>${fmtKm(e.ultimo.km)}</b> · <b>${fmtFecha(e.ultimo.fecha)}</b>` : "Nunca registrado";
     let falta = e.faltanKm > 0 ? `faltan ${fmtKm(e.faltanKm)}` : `pasado por ${fmtKm(-e.faltanKm)}`;
     if (e.proxFecha) falta += ` · o antes del ${fmtFecha(e.proxFecha)}`;
     const cuando = e.ultimo || e.faltanKm > 0
@@ -54,7 +54,7 @@ function pintarInicio() {
       <div class="item-cuerpo">
       <div class="fila entre"><strong>${esc(p.accion)}: ${esc(p.nombre)}</strong><span class="chip ${e.estado}">${etiqueta}</span></div>
       <div class="meta">Cada ${fmtKm(p.km)}${p.meses ? " o " + p.meses + " meses" : ""} · ${cuando}</div>
-      <div class="meta">${ult}</div>
+      <div class="ultimo${e.ultimo ? "" : " nunca"}">${ult}</div>
       <div class="fila envolver">${botonCalendario(`Koleos: ${p.accion.toLowerCase()} ${p.nombre}`, fechaRecordatorioItem(e),
         `${p.accion}: ${p.nombre}. Toca a los ${fmtKm(e.proxKm)} (fecha estimada).`)}</div>
       </div>

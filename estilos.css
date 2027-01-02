@@ -103,6 +103,9 @@ h3 { font-size: var(--t-base); margin: 16px 0 8px; }
 .lista .item:last-child, .tarjeta .item:last-child { border-bottom: 0; }
 details.como { margin: -8px 0 0; }
 .item.con-ico { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ultimo { font-size: var(--t-base); color: var(--tinta-2); margin-top: 8px; }
+.ultimo b { color: var(--tinta); font-weight: 700; }
+.ultimo.nunca { font-size: var(--t-chica); }
 .item-ico { width: 40px; height: 40px; border-radius: 16px; display: grid; place-items: center; font-size: var(--t-titulo); line-height: 1;
   background: var(--neu-fondo); box-shadow: var(--neu-sombra); }
 
